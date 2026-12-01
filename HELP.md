@@ -43,3 +43,7 @@ Must be an array of objects.
   }
 ]
 ```
+
+### Data Export
+
+Exports (JSON, CSV, or TXT) are **plaintext** files containing your decrypted data — they are not encrypted backups. Anyone who can open an exported file can read it, so keep exports somewhere safe and delete them when you no longer need them.
