@@ -23,6 +23,12 @@ const CURATED_CATEGORIES = [
   'Housing', 'Insurance', 'Health', 'Entertainment', 'Subscriptions', 'General'
 ];
 
+/**
+ * Ledger tab for a vault.
+ * Lists expense items in creation order with a running balance, and
+ * supports adding debit or credit entries with a category and a
+ * need/want classification, plus search and export.
+ */
 export function LedgerApp({ vaultId, encryptionKey }: LedgerAppProps) {
   const { items, createItem, exportData } = useItems(vaultId, encryptionKey);
 

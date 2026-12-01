@@ -3,6 +3,12 @@ import { useItems, type DecryptedItem } from '@/lib/core';
 import { BarChart3, Flame, Award, Zap, Shield } from 'lucide-react';
 import { motion } from 'framer-motion';
 
+/**
+ * Analytics tab for a vault.
+ * Loads the vault's decrypted items and renders habit consistency cards
+ * computed from the habit payloads: the maximum consecutive-day count,
+ * the average across habits, and the total habit count.
+ */
 export function AnalyticsApp({ vaultId, encryptionKey }: { vaultId: string, encryptionKey: CryptoKey }) {
   const { items } = useItems(vaultId, encryptionKey);
 

@@ -11,6 +11,12 @@ interface HabitPayload {
   checkedInDays?: number[]; // Added for calendar history
 }
 
+/**
+ * Habits tab for a vault.
+ * Lists habit items with their run counts and check-in state, and
+ * supports creating habits with a priority and file attachments, inline
+ * title editing, deletion, and responding to vault export events.
+ */
 export function HabitsApp({ vaultId, encryptionKey }: { vaultId: string, encryptionKey: CryptoKey }) {
   const { items, createItem, updateItem, deleteItem, exportData } = useItems(vaultId, encryptionKey);
 

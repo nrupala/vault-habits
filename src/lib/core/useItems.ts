@@ -17,6 +17,13 @@ export interface DecryptedItem<T = any> {
   payload: T; // The actual structured content depending on `type`
 }
 
+/**
+ * React hook owning a vault's items.
+ * Loads the active vault's encrypted items from IndexedDB and decrypts
+ * them with the vault key, and exposes create, update, delete, export,
+ * and import operations that encrypt payloads before storage. Items
+ * stay empty while the vault is locked or no key is available.
+ */
 export function useItems(activeVaultId: string | undefined, key: CryptoKey | null) {
   const [items, setItems] = useState<DecryptedItem[]>([]);
   const [isLoading, setIsLoading] = useState(false);

@@ -8,6 +8,13 @@ export interface ParsedCommand {
   raw: string;
 }
 
+/**
+ * React hook for voice commands.
+ * Uses the Web Speech API, when available, to capture a transcript,
+ * parses it into a task, note, expense, or habit intent, and passes the
+ * parsed command to the onCommand callback. Exposes the listening state,
+ * the last transcript, and the startListening trigger.
+ */
 export function useVoiceCommands(onCommand: (cmd: ParsedCommand) => void) {
   const [isListening, setIsListening] = useState(false);
   const [lastTranscript, setLastTranscript] = useState('');
