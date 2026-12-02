@@ -8,6 +8,13 @@ export interface Recommendation {
   priority: 'low' | 'medium' | 'high';
 }
 
+/**
+ * Derives rule-based recommendations from a vault's decrypted items.
+ * Flags a high discretionary (want) share of spending, overdue task
+ * overload, habits with low run counts, combined high-priority task and
+ * spending load, habit-versus-task conflicts, and vaults over 100 items
+ * that are due a maintenance export. Returns matches in rule order.
+ */
 export function deriveRecommendations(items: DecryptedItem[]): Recommendation[] {
   const recommendations: Recommendation[] = [];
 

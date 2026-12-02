@@ -19,7 +19,10 @@ env:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Windows, X64, familyci-win]
+    defaults:
+      run:
+        shell: C:\PROGRA~1\Git\bin\bash.exe -e {0}
 
     steps:
       - name: Checkout Code
@@ -28,13 +31,13 @@ jobs:
       - name: Verify tag matches package.json version (standard)
         if: github.ref_type == 'tag'
         run: |
-          TAG_VER="${{GITHUB_REF_NAME#apk-v}}"; TAG_VER="${{TAG_VER#v}}"
+          TAG_VER="${GITHUB_REF_NAME#apk-v}"; TAG_VER="${TAG_VER#v}"
           PKG_VER="$(node -p "require(\"./package.json\").version")"
           if [ "$TAG_VER" != "$PKG_VER" ]; then
-            echo "::error::Tag ${{GITHUB_REF_NAME}} (=${{TAG_VER}}) does not match package.json version ${{PKG_VER}}."
+            echo "::error::Tag ${GITHUB_REF_NAME} (=${TAG_VER}) does not match package.json version ${PKG_VER}."
             exit 1
           fi
-          echo "version guard OK: ${{PKG_VER}}"
+          echo "version guard OK: ${PKG_VER}"
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -84,8 +87,8 @@ jobs:
       - name: Build Android App Bundle (release)
         env:
           VAULT_KEYSTORE_FILE: ${{ runner.temp }}/vault-release.p12
-          VAULT_KEYSTORE_PASSWORD: <redacted>
-          VAULT_KEY_PASSWORD: <redacted>
+          VAULT_KEYSTORE_PASSWORD: ${{ secrets.VAULT_KEYSTORE_PASSWORD }}
+          VAULT_KEY_PASSWORD: ${{ secrets.VAULT_KEY_PASSWORD }}
           VAULT_KEY_ALIAS: vault
         run: |
           cd android

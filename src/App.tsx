@@ -10,6 +10,13 @@ import { AboutApp } from './components/AboutApp';
 import { AppShell } from './components/AppShell';
 import { ConfirmModal } from './components/ConfirmModal';
 
+/**
+ * Vault gate screen shown while no vault is unlocked.
+ * Lists the vaults on this device and drives the unlock, create, and
+ * password-confirmed delete flows through the vault context, calling
+ * onUnlock after a successful create or unlock. Delete is gated by a
+ * confirmation modal before the vault is wiped.
+ */
 function VaultManager({ onUnlock }: { onUnlock: () => void }) {
   const { vaults, loadVaults, createVault, unlockVault, deleteVault } = useVault();
   const [mode, setMode] = useState<'unlock' | 'create' | 'delete'>('unlock');

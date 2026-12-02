@@ -11,6 +11,12 @@ interface ConfirmModalProps {
   onCancel: () => void;
 }
 
+/**
+ * Modal confirmation dialog.
+ * When open, renders the title, message, and confirm/cancel actions in a
+ * default or danger variant; backdrop clicks and the close button cancel,
+ * and the confirm button invokes the onConfirm callback.
+ */
 export function ConfirmModal({
   isOpen,
   title,

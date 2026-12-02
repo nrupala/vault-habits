@@ -8,6 +8,12 @@ const DEFAULT_SETTINGS: Omit<VaultSettings, 'id'> = {
   archiveAfterDays: 30
 };
 
+/**
+ * React hook for a vault's settings record.
+ * Loads the settings from IndexedDB, creating them with the defaults on
+ * first use, and exposes updates plus a retention purge that trims item
+ * history older than the configured retention window.
+ */
 export function useSettings(vaultId: string | undefined) {
   const [settings, setSettings] = useState<VaultSettings | null>(null);
 

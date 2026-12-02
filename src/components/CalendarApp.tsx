@@ -12,6 +12,13 @@ interface QuickCreateState {
   title: string;
 }
 
+/**
+ * Calendar tab for a vault.
+ * Plots habits by their check-in history, tasks by due date (falling back
+ * to creation time), and notes by creation time across month, week,
+ * work-week, and day views, with a heat score per day and quick-create
+ * for a note, task, or habit on a selected date.
+ */
 export function CalendarApp({ vaultId, encryptionKey }: { vaultId: string, encryptionKey: CryptoKey }) {
   const { items, createItem } = useItems(vaultId, encryptionKey);
   const [currentDate, setCurrentDate] = useState(new Date());
